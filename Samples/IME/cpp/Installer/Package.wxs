@@ -1,0 +1,72 @@
+﻿<Wix
+    xmlns="http://wixtoolset.org/schemas/v4/wxs"
+    xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package
+      Name="Enmerkar"
+      Manufacturer="mockingbirdnest"
+      Version="1.0.0.0"
+      UpgradeCode="D949C6DA-17B2-4C66-92BB-2A8EE7749B33"
+      Codepage="65001">
+    <MajorUpgrade DowngradeErrorMessage="!(loc.DowngradeError)" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="Main">
+      <Component Directory="FontsFolder">
+        <File Source="C:\Users\robin\Downloads\NotoSansCuneiform-Regular.ttf" TrueType="yes"/>
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Source="..\SampleIME\𒂗𒈨𒅕𒃸\fonts.txt"/>
+      </Component>
+      <Component Id="LayoutAZERTY" Directory="INSTALLFOLDER" Condition="LAYOUT=0" Guid="{74876265-B2EA-4E02-9357-BB45DF6B1B20}">
+        <File Id="azerty" Source="..\SampleIME\𒂗𒈨𒅕𒃸\layout_azertŋ.txt" Name="layout.txt"/>
+      </Component>
+      <Component Id="LayoutQWERTY" Directory="INSTALLFOLDER" Condition="LAYOUT=1" Guid="{E7B5A20C-8FA8-4B3B-A235-86141292717B}">
+        <File Id="qwerty" Source="..\SampleIME\𒂗𒈨𒅕𒃸\layout_qwertŋ.txt" Name="layout.txt"/>
+      </Component>
+      <Component Id="LayoutQWERTZ" Directory="INSTALLFOLDER" Condition="LAYOUT=2" Guid="{212654FA-2AAA-453D-8C02-7647A525D4A0}">
+        <File Id="qwertz" Source="..\SampleIME\𒂗𒈨𒅕𒃸\layout_qwertz.txt" Name="layout.txt"/>
+      </Component>
+      <Component Id="LayoutDvorak" Directory="INSTALLFOLDER" Condition="LAYOUT=3" Guid="{45A798E9-58BE-49D2-890D-D66F984275BF}">
+        <File Id="dvorak" Source="..\SampleIME\𒂗𒈨𒅕𒃸\layout_ʾṣṭpŋf.txt" Name="layout.txt"/>
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Source="..\SampleIME\image\SampleIme.ico"/>
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Source="..\SampleIME\Dictionary\sign_list.txt"/>
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+          <File Source="..\..\..\..\LICENSE"/>
+        </Component>
+      <Component Directory="InstallFolderx64">
+        <File Source="..\Release\x64\SampleIME.dll" SelfRegCost="1"></File>
+      </Component>
+      <Component Directory="InstallFolderWin32">
+        <File Source="..\Release\Win32\SampleIME.dll" SelfRegCost="1"></File>
+      </Component>
+    </Feature>
+    <InstallExecuteSequence>
+      <Custom Action="AddAkkXsux" Before="SelfRegModules" Condition="REMOVE&lt;&gt;&quot;ALL&quot;"/>
+      <Custom Action="SyncLanguageSettings" After="SelfUnregModules" Condition="REMOVE=&quot;ALL&quot;"/>
+    </InstallExecuteSequence>
+    <CustomAction
+        Id="AddAkkXsux"
+        Impersonate="yes"
+        Directory="PersonalFolder"
+        ExeCommand="powershell.exe Write-Host 'Adding akk-Xsux...';$list=Get-WinUserLanguageList; $list.Add('akk-Xsux'); Set-WinUserLanguageList -LanguageList $list -Force"/>
+    <CustomAction
+        Id="SyncLanguageSettings"
+        Impersonate="yes"
+        Directory="PersonalFolder"
+        ExeCommand="powershell.exe Write-Host 'Synchronizing language settings...';Set-WinUserLanguageList -LanguageList (Get-WinUserLanguageList) -Force"/>
+    <ui:WixUI
+      Id="EnmerkarInstallerUI"
+      InstallDirectory="INSTALLFOLDER" />
+    <WixVariable
+        Id="WixUIBannerBmp"
+        Value="enmerkar_banner.bmp"/>
+    <WixVariable
+        Id="WixUIDialogBmp"
+        Value="enmerkar.bmp"/>
+  </Package>
+</Wix>

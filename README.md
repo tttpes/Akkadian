@@ -7,6 +7,12 @@
 
 **macOS:** Download `Enmerkar.pkg` for the [latest release](https://github.com/eggrobin/Enmerkar/releases/latest), and run it.  Log out, and log back in.  In the [Input Sources settings](https://support.apple.com/guide/mac-help/mchl84525d76/13.0/mac/13.0), press the `+` button to add an input source; choose 𒂗𒈨𒅕𒃸 from the list of input methods for the Akkadian language, and press `Add`.
 
+> **Note**: The flat package puts `Enmerkar.app` in `/Library/Input Methods`.
+> However, this is not an app that can be launched directly;
+> instead, it is registered among the input methods at the next login,
+> hence the logout-login step in the installation instructions.
+> Once registered, it behaves like any other keyboard layout or input method. 
+
 ## Usage
 
 Once the above installation steps are complete, the list of keyboard layouts in the [Windows Language bar](https://support.microsoft.com/en-us/topic/switch-between-languages-using-the-language-bar-1c2242c0-fe15-4bc3-99bc-535de6f4f258) or [macOS Input menu](https://support.apple.com/en-gb/guide/mac-help/aside/glos52ed78a0/13.0/mac/13.0) should have a new entry.
@@ -29,7 +35,20 @@ which only supports a relatively small set of languages, and in particular has n
 
 Select this IME to type Sumero-Akkadian cuneiform signs.
 
-When using the IME, typing a transliteration will bring up a menu with possible completions; pressing the spacebar `␣` or the enter key `⏎` will cause the selected sign to be entered, as shown in the table below.
+When using the IME, typing a transliteration will bring up a menu with possible completions, as shown below.
+Pressing the spacebar `␣` or the enter key `⏎` will cause the selected sign to be entered, as illustrated in the table below.
+<table>
+<tr>
+<th>
+Sample compositions
+</th>
+<th>
+Candidate window after typing <code>e</code>
+</th>
+</tr>
+<tr>
+<td>
+            
 | Keys | Output |
 |---|---|
 |`a` `␣` | 𒀀 |
@@ -39,6 +58,20 @@ When using the IME, typing a transliteration will bring up a menu with possible 
 |`e` `2` `␣`         | 𒂍 |
 |`d` `␣` `3` `0` `␣` | 𒀭𒌍 |
 |`d` `␣` `s` `i` `n` `␣` | 𒀭𒌍 |
+
+
+</td>
+<td>
+<img src=https://github.com/eggrobin/Enmerkar/assets/2284290/40c868f6-8a87-48c1-9949-21ee03279903 width=300>
+</td>
+</tr>
+</table>
+
+Besides typing the whole transliteration,
+signs other than the first candidate can be selected using the arrow keys (thus `e` `↓` `␣` also outputs 𒂍);
+they can also be entered by clicking on the candidate window.
+The page up and page down keys may be used to navigate to candidates beyond the first ten;
+for instance, as of this writing, `e` `⇟` will display 𒇯𒁽 e₁₂ through 𒂗𒋾 ebeḫ.
 
 ### Spelling
 
@@ -172,7 +205,7 @@ switching to 𒂗𒈨𒅕𒃸 from a QWERTY keyboard means that 𒂗𒈨𒅕�
 ### Backspacing
 
 Since version [𒀭𒄑𒉈𒂵𒈩](https://github.com/eggrobin/Enmerkar/releases/tag/𒀭𒄑𒉈𒂵𒈩),
-recently<sup>1</sup> entered signs that are represented as sequences of Unicode code points are backspaced as they have been typed wherever possible<sup>2</sup>.
+recently<sup><a href=#fn1 id=ref-fn1>1</a></sup> entered signs that are represented as sequences of Unicode code points are backspaced as they have been typed wherever possible<sup><a href=#fn2 id=ref-fn2>2</a></sup>.
 Thus, typing `d` `i` `r` `i` `␣` `⌫` emits the text 𒋛𒀀 and then removes all of it,
 whereas typing `s` `i`  `␣` `a` `␣` `⌫` emits the same text, but backspaces only the 𒀀, leaving 𒋛.
 
@@ -193,14 +226,14 @@ are accordingly backspaced separately from their base.
 | `r` `e` `◌̄` `ʾ` `u` `◌̄` `⌫` `◌̂ ` `m` | rēʾûm |
 
 ---
-<sup>1</sup> On Windows, the IME remembers sequences 128 sequences per document as long as the process is running; it does not recognize sequences if they are copy-pasted.
+<sup><a href=#ref-fn1 id=fn1>1</a></sup> On Windows, the IME remembers sequences 128 sequences per document as long as the process is running; it does not recognize sequences if they are copy-pasted.
 The macOS implementation is more limited: sequences will be forgotten as soon as another input source is selected, or as soon as the focus moves to another text field, and many text editing operations even within the IME will disrupt the sequence backspacing behaviour.
 The reason for this discrepancy is that the Windows implementation can make use of [ITfRange objects](https://learn.microsoft.com/en-us/windows/win32/api/msctf/nn-msctf-itfrange),
 which track a range of text as the document is edited;
-to our knowledge there is no macOS equivalent, so the macOS IME needs keep track of the emitted ranges itself.
+to our knowledge there is no macOS equivalent, so the macOS IME needs to keep track of the emitted ranges itself.
 Nevertheless, we expect that this should work well enough for the common use case of backspacing a recent typo.
 
-<sup>2</sup> Some applications interfere with the ability of input methods to keep track of context; this is notably the case of Google Docs.
+<sup><a href=#ref-fn2 id=fn2>2</a></sup> Some applications interfere with the ability of input methods to keep track of context; this is notably the case of Google Docs.
 
 ### Entry by sign list number
 
@@ -220,6 +253,11 @@ as illustrated in the following table for 𒂗.
 
 This makes it possible to enter signs that have no known values, such as `x` `m` `z` `l` `4` `0` `␣` for 𒎄.
 
+## Versioning
+
+Releases are named after kings of the Sumerian King List, starting after [𒂗𒈨𒅕𒃸](https://etcsl.orinst.ox.ac.uk/cgi-bin/etcsl.cgi?text=c.2.1.1&display=Crit&charenc=gtilde&lineid=c211.102#c211.102).
+There is no regular release schedule at this time.
+
 ## Acknowledgements
 
 The Windows implementation is based on the [sample IME from *Windows classic samples* by
@@ -236,3 +274,7 @@ Adjustments were made to the sign list, in particular to take into account
 We are in the process of [upstreaming](https://github.com/oracc/ogsl/pulls?q=is%3Apr+author%3Aeggrobin) these adjustments.
 
 We thank [@Zaikarion](https://github.com/Zaikarion) for testing and providing feedback on many early prototypes of the Windows version. 
+
+We thank [@PeterConstable](https://github.com/PeterConstable) for pointing out that the Text Services Framework provides APIs that make it easy to backspace sequences as they are emitted.
+
+We thank Pavla Rosenstein and [@erica-scarpa](https://github.com/erica-scarpa) for testing and providing feedback on early prototypes of the macOS version.
